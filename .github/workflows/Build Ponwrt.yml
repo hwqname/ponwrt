@@ -69,6 +69,13 @@ jobs:
         run: |
           ./scripts/feeds update -a
           ./scripts/feeds install -a
+          git clone --depth 1 --branch openwrt-24.10 \
+            https://github.com/openwrt/packages.git /tmp/pkgs
+          mkdir -p feeds/packages/lang
+          cp -r /tmp/pkgs/lang/rust feeds/packages/lang/rust
+          test -f feeds/packages/lang/rust/rust-package.mk \
+
+            || { echo 'rust-package.mk still missing'; exit 1; }
 
       - name: Load repository signing key
         env:
